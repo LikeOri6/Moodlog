@@ -930,11 +930,11 @@ input[type=text]:focus,input[type=password]:focus{border-color:var(--accent)}
 /* ── 整页壳 ────────────────────────────────────────────────────
    更长的视角 / 用词说明 / 一键总结：同一个壳。铺满、吃 --bg、
    顶部 10px + 左右 22px、返回条 40px、.26s 淡入。 */
-#reviewPage,#glossaryPage,#digestPage,#aboutPage{position:fixed;inset:0;z-index:var(--z-page);
+#reviewPage,#glossaryPage,#digestPage{position:fixed;inset:0;z-index:var(--z-page);
   background:var(--page-bg);display:none;flex-direction:column;padding:10px 22px 0;
   opacity:0;transition:opacity var(--t-enter) ease}
-#reviewPage:not([hidden]),#glossaryPage:not([hidden]),#digestPage:not([hidden]),#aboutPage:not([hidden]){display:flex}
-#reviewPage.show,#glossaryPage.show,#digestPage.show,#aboutPage.show{opacity:1}
+#reviewPage:not([hidden]),#glossaryPage:not([hidden]),#digestPage:not([hidden]){display:flex}
+#reviewPage.show,#glossaryPage.show,#digestPage.show{opacity:1}
 .rv-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .rv-scroll .sum-title{padding:4px 0 16px}
@@ -990,107 +990,6 @@ input[type=text]:focus,input[type=password]:focus{border-color:var(--accent)}
 .gl-note{margin:2px 0 0;padding:12px 16px;border-radius:var(--r-box);background:var(--tint);
   font-size:var(--fs-xs);line-height:1.85;color:var(--ink-2);text-wrap:pretty}
 
-/* ── 关于我们：设置里的整页 ──
-   前半是开发者、隐私与开源声明；后半完整保留 MIT License 与 NOTICE，
-   在应用内即可直接查阅。排布沿用账页的单栏阅读宽度。 */
-#aboutPage .dg-bar{padding:0 12px}
-.ab-scroll{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;padding:6px 0 calc(36px + env(safe-area-inset-bottom))}
-.ab-inner{width:100%;max-width:860px;margin:0 auto}
-.ab-hero{padding:8px 0 22px;border-bottom:1px solid var(--line)}
-.ab-kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;
-  font-size:var(--fs-3xs);font-weight:700;letter-spacing:.24em;color:var(--accent)}
-.ab-kicker::before{content:"";width:20px;height:1px;background:var(--accent)}
-.ab-title{margin:0;font-family:var(--serif);font-size:var(--fs-2xl);font-weight:600;
-  line-height:1.28;letter-spacing:.04em;color:var(--ink)}
-.ab-lead{margin:12px 0 0;max-width:38em;font-size:var(--fs-sm);line-height:1.9;
-  color:var(--ink-2);text-wrap:pretty}
-.ab-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.ab-badge{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;
-  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
-  font-size:var(--fs-2xs);font-weight:600;color:var(--muted);letter-spacing:.02em}
-.ab-badge.accent{border-color:var(--accent);color:var(--accent)}
-
-.ab-sec{margin-top:28px}
-.ab-sec-head{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;
-  padding-bottom:9px;border-bottom:1px solid var(--line)}
-.ab-no{flex:none;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.1em;
-  color:var(--accent);font-variant-numeric:tabular-nums}
-.ab-h2{margin:0;font-family:var(--serif);font-size:var(--fs-xl);font-weight:600;
-  line-height:1.35;letter-spacing:.04em;color:var(--ink)}
-.ab-sub{margin-left:auto;font-size:var(--fs-2xs);color:var(--faint);letter-spacing:.06em}
-.ab-p{margin:0 0 10px;font-size:var(--fs-sm);line-height:1.9;color:var(--ink-2);text-wrap:pretty}
-.ab-p:last-child{margin-bottom:0}
-.ab-p strong{color:var(--ink);font-weight:600}
-.ab-p code,.ab-point code,.ab-legal code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:var(--fs-2xs);color:var(--ink-2);background:var(--tint);
-  padding:1px 5px;border-radius:var(--r-xs);overflow-wrap:anywhere}
-
-.ab-dev{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:16px;
-  border:1px solid var(--line);border-radius:var(--r-box);background:var(--surface);
-  box-shadow:var(--lift)}
-.ab-mark{flex:none;display:grid;place-items:center;width:52px;height:52px;
-  border:1px solid var(--line);border-radius:50%;background:var(--tint);
-  color:var(--accent);font-family:var(--serif);font-size:var(--fs-xl);font-weight:600;
-  letter-spacing:.02em}
-.ab-dev-name{margin:0;font-family:var(--serif);font-size:var(--fs-2xl);font-weight:600;
-  line-height:1.2;letter-spacing:.02em;color:var(--ink)}
-.ab-dev-role{margin:5px 0 0;font-size:var(--fs-2xs);line-height:1.6;color:var(--muted);
-  letter-spacing:.04em}
-
-.ab-points{display:grid;gap:10px;margin:14px 0 0}
-.ab-point{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-box);
-  background:var(--surface)}
-.ab-point-k{display:flex;align-items:center;gap:8px;margin:0 0 5px;
-  font-size:var(--fs-sm);font-weight:700;line-height:1.5;color:var(--ink)}
-.ab-point-k::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.ab-point.warn .ab-point-k::before{background:var(--amber)}
-.ab-point.note .ab-point-k::before{background:var(--faint)}
-.ab-point-k+p{margin:0;font-size:var(--fs-xs);line-height:1.85;color:var(--muted);text-wrap:pretty}
-.ab-point strong{color:var(--ink-2);font-weight:600}
-.ab-callout{margin:14px 0 0;padding:14px 16px;border-left:2px solid var(--accent);
-  border-radius:0 var(--r-md) var(--r-md) 0;background:var(--tint);
-  font-size:var(--fs-xs);line-height:1.88;color:var(--ink-2);text-wrap:pretty}
-.ab-callout strong{color:var(--ink);font-weight:600}
-
-.ab-repo{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:13px 14px;
-  border:1px solid var(--line);border-radius:var(--r-box);background:var(--surface);
-  color:var(--ink);text-decoration:none;box-shadow:var(--lift);
-  transition:border-color var(--t-fast),transform var(--t-fast)}
-.ab-repo:hover{border-color:var(--accent)}
-.ab-repo:active{transform:scale(.99)}
-.ab-repo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ab-repo-ico{flex:none;display:grid;place-items:center;width:34px;height:34px;
-  border:1px solid var(--line);border-radius:var(--r-sm);background:var(--tint);color:var(--accent)}
-.ab-repo-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
-.ab-repo-body{flex:1 1 auto;min-width:0}
-.ab-repo-t{display:block;font-size:var(--fs-sm);font-weight:700;line-height:1.5;color:var(--ink)}
-.ab-repo-u{display:block;margin-top:2px;font-size:var(--fs-2xs);line-height:1.55;color:var(--muted);
-  overflow-wrap:anywhere}
-.ab-repo-go{flex:none;font-size:var(--fs-lg);line-height:1;color:var(--faint)}
-
-.ab-mit{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-box);
-  background:var(--surface);box-shadow:var(--lift);white-space:pre-wrap;overflow-wrap:anywhere;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:var(--fs-2xs);line-height:1.82;color:var(--ink-2)}
-.ab-legal{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-box);
-  background:var(--surface);box-shadow:var(--lift)}
-.ab-legal p.ab-legal-intro{margin:0 0 12px;font-size:var(--fs-xs);line-height:1.85;color:var(--ink-2);text-wrap:pretty}
-.ab-legal h3{margin:20px 0 7px;padding-top:14px;border-top:1px solid var(--line);
-  font-family:var(--serif);font-size:var(--fs-md);font-weight:600;letter-spacing:.03em;color:var(--ink)}
-.ab-legal h3:first-of-type{margin-top:0;padding-top:0;border-top:0}
-.ab-legal p{margin:0 0 8px;font-size:var(--fs-xs);line-height:1.85;color:var(--muted);text-wrap:pretty}
-.ab-legal p:last-child{margin-bottom:0}
-.ab-legal strong{color:var(--ink-2);font-weight:600}
-.ab-legal ul,.ab-legal ol{margin:6px 0 10px;padding-left:1.35em;font-size:var(--fs-xs);
-  line-height:1.85;color:var(--muted)}
-.ab-legal li{margin:4px 0;padding-left:2px}
-.ab-legal li::marker{color:var(--faint);font-variant-numeric:tabular-nums}
-.ab-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
-  margin-top:30px;padding-top:14px;border-top:1px solid var(--line);
-  font-size:var(--fs-2xs);line-height:1.6;color:var(--faint)}
 /* ── 睡眠节律 / 洞察卡 ── */
 .rhythm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rhythm .rc{background:var(--tint);border-radius:var(--r-box);padding:10px 12px}
@@ -1520,8 +1419,8 @@ input[type=text]:focus,input[type=password]:focus{border-color:var(--accent)}
 body.dg-open{overflow:hidden}
 /* 整页要高过设置抽屉（mask 60 / panel 61），否则底部抽屉会浮在它上面 */
 .dg-bar{flex:none;display:flex;align-items:center;height:var(--hit);margin:0 -10px}
-#rvBack,#glBack,#dgBack,#aboutBack{width:var(--hit-sm);height:var(--hit-sm)}
-#rvBack svg,#glBack svg,#dgBack svg,#aboutBack svg{width:18px;height:18px;fill:none;
+#rvBack,#glBack,#dgBack{width:var(--hit-sm);height:var(--hit-sm)}
+#rvBack svg,#glBack svg,#dgBack svg{width:18px;height:18px;fill:none;
   stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .dg-pick{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;padding:2px 0 0}
@@ -1777,21 +1676,13 @@ body.dg-open{overflow:hidden}
   #viewSummary #chart{height:260px}
 
   /* 整页子界面：内容居中限宽，不再从屏幕左缘一直拉到右缘 */
-  #reviewPage,#glossaryPage,#digestPage,#aboutPage{
+  #reviewPage,#glossaryPage,#digestPage{
     padding:18px max(32px,calc((100vw - 1080px) / 2)) 0;
   }
   #editPage{padding:0 max(32px,calc((100vw - 1080px) / 2)) 32px}
   #scalePage{padding:0 max(32px,calc((100vw - 1080px) / 2))}
   #notePage{padding:18px max(24px,calc((100vw - 1080px) / 2)) 24px}
-  #aboutPage .dg-bar{padding:0 14px}
-  .ab-scroll{padding:8px 14px calc(44px + env(safe-area-inset-bottom))}
-  .ab-title{font-size:var(--fs-3xl)}
-  .ab-lead{font-size:var(--fs-md)}
-  .ab-sec{margin-top:34px}
-  .ab-dev{padding:20px}
-  .ab-points{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .ab-point{padding:16px 18px}
-  .ab-mit,.ab-legal{padding:20px 22px}
+
   /* 更长的视角：热力图占主栏，睡眠与洞察放右栏 */
   .rv-scroll{
     display:grid;
@@ -2542,15 +2433,6 @@ html.startup-active body{overflow:hidden}
       <button class="danger-ghost" id="clearBtn">清空全部情绪记录</button>
     </div>
   </div>
-
-  <div class="p-sec">
-    <div class="p-lab">关于</div>
-    <button class="set-row" id="aboutRow">
-      <span class="k">关于我们</span>
-      <span class="v">LikeOri6 · v1.13.0</span>
-      <span class="chev" aria-hidden="true">›</span>
-    </button>
-  </div>
 </div>
 
 <!-- 睡眠记录：昨晚主睡 + 今天的补觉，一天可以有好几段 -->
@@ -2688,202 +2570,6 @@ html.startup-active body{overflow:hidden}
       </button>
     </div>
     <p class="p-note">PDF 在这台手机上排好，不联网；保存时会过一下系统的打印面板。</p>
-  </div>
-</div>
-
-<!-- 关于我们：设置里的整页，返回后仍回到设置抽屉 -->
-<div id="aboutPage" hidden>
-  <div class="dg-bar">
-    <button class="icon-btn" id="aboutBack" aria-label="返回设置">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg>
-    </button>
-  </div>
-  <div class="ab-scroll" id="abScroll">
-    <div class="ab-inner">
-      <div class="ab-hero">
-        <p class="ab-kicker">ABOUT MOODLOG</p>
-        <h1 class="ab-title" id="aboutTitle">关于我们</h1>
-        <p class="ab-lead">情绪记录（MoodLog）是一件把此刻的感受、身体状态与睡眠安静记下来的小工具。它默认留在本机，不替你做诊断，也不替你做决定。</p>
-        <div class="ab-badges" aria-label="项目信息">
-          <span class="ab-badge accent">情绪记录 · v1.13.0</span>
-          <span class="ab-badge">本地优先</span>
-          <span class="ab-badge">MIT License</span>
-        </div>
-      </div>
-
-      <section class="ab-sec" aria-labelledby="abDevTitle">
-        <div class="ab-sec-head">
-          <span class="ab-no">01</span>
-          <h2 class="ab-h2" id="abDevTitle">开发者</h2>
-          <span class="ab-sub">WHO MADE IT</span>
-        </div>
-        <div class="ab-dev">
-          <span class="ab-mark" aria-hidden="true">L6</span>
-          <div>
-            <p class="ab-dev-name">LikeOri6</p>
-            <p class="ab-dev-role">开发者 · 项目作者 · 主要维护者</p>
-          </div>
-        </div>
-        <p class="ab-p"><strong>LikeOri6 是「情绪记录（MoodLog）」的开发者、项目作者与主要维护者</strong>，负责这款应用的开发与项目仓库维护。应用中的原创源代码与文档以开放源代码方式发布；第三方字体、自评量表等内容的权利仍归各自权利人所有，详见下方 NOTICE。</p>
-      </section>
-
-      <section class="ab-sec" aria-labelledby="abPrivacyTitle">
-        <div class="ab-sec-head">
-          <span class="ab-no">02</span>
-          <h2 class="ab-h2" id="abPrivacyTitle">用户隐私与数据声明</h2>
-          <span class="ab-sub">PRIVACY</span>
-        </div>
-        <p class="ab-p">这款软件按<strong>本机优先</strong>的方式工作：不需要注册账号，也不把使用情况回传给开发者。</p>
-        <div class="ab-points">
-          <div class="ab-point">
-            <p class="ab-point-k">数据保存在本机</p>
-            <p>情绪记录、睡眠、笔记本、自评量表与设置均保存在当前设备的浏览器或应用 WebView 本地存储中。应用没有账号体系、云同步、统计上报、埋点或广告 SDK。</p>
-          </div>
-          <div class="ab-point">
-            <p class="ab-point-k">开发者不收集你的记录</p>
-            <p>LikeOri6 不会收到、查看或保存你写在应用里的内容，也没有为这些数据运营云端服务器。清理站点数据、清除应用数据、卸载或更换设备都可能导致本地的情绪记录、自评量表与笔记本丢失；需要留存时请自行导出完整备份，换机后再恢复。</p>
-          </div>
-          <div class="ab-point warn">
-            <p class="ab-point-k">AI 总结是唯一的可选联网功能</p>
-            <p>默认统计、记录、备份与导出均在本机完成。只有你自行填入 DeepSeek API 密钥，并在「一键总结」中主动点击「AI 总结」且确认后，所选时间段的统计摘要与记录文本才会由你的设备直接发送到 DeepSeek 官方接口（<code>api.deepseek.com</code>）。该请求受 DeepSeek 届时有效的服务条款与隐私政策约束；开发者不运营该服务，也不收集或保存你的密钥与记录。</p>
-          </div>
-          <div class="ab-point note">
-            <p class="ab-point-k">备份范围与密钥</p>
-            <p>API 密钥只保存在本机，不会写入备份或导出文件。完整备份包含情绪记录、自评量表（自定义定义与全部作答）和笔记本；不包含主题设置、界面状态、AI 缓存与密钥。</p>
-          </div>
-        </div>
-        <div class="ab-callout"><strong>隐私边界说明：</strong>本声明描述的是本应用源码的默认行为。若你通过浏览器、WebView 宿主或其他第三方分发渠道使用本应用，该宿主自身的数据处理行为仍应以其隐私政策为准。</div>
-      </section>
-
-      <section class="ab-sec" aria-labelledby="abOssTitle">
-        <div class="ab-sec-head">
-          <span class="ab-no">03</span>
-          <h2 class="ab-h2" id="abOssTitle">开源项目声明</h2>
-          <span class="ab-sub">OPEN SOURCE</span>
-        </div>
-        <p class="ab-p"><strong>情绪记录（MoodLog）是开放源代码项目。</strong>完整源代码与修订记录托管在 GitHub；除 LICENSE、源文件头部或 NOTICE 另有说明外，项目原创源代码和文档均按 <strong>MIT License</strong> 授权。</p>
-        <p class="ab-p">你可以依照 MIT License 使用、复制、修改、合并、发布、分发、再许可和销售本软件，但再分发时必须保留版权声明与许可全文。第三方字体、PHQ-9 / GAD-7 量表文本及 DeepSeek 名称与服务不适用 MIT License，具体以 NOTICE 为准。</p>
-        <a class="ab-repo" href="https://github.com/LikeOri6/Moodlog/" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 仓库 LikeOri6/Moodlog（在新窗口打开）">
-          <span class="ab-repo-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 7H6.5A2.5 2.5 0 0 0 4 9.5v8A2.5 2.5 0 0 0 6.5 20h8a2.5 2.5 0 0 0 2.5-2.5V14M14 4h6v6M20 4l-9 9"/></svg></span>
-          <span class="ab-repo-body">
-            <span class="ab-repo-t">GitHub 仓库 · LikeOri6/Moodlog</span>
-            <span class="ab-repo-u">https://github.com/LikeOri6/Moodlog/</span>
-          </span>
-          <span class="ab-repo-go" aria-hidden="true">↗</span>
-        </a>
-      </section>
-
-      <section class="ab-sec" aria-labelledby="abLicenseTitle">
-        <div class="ab-sec-head">
-          <span class="ab-no">04</span>
-          <h2 class="ab-h2" id="abLicenseTitle">License</h2>
-          <span class="ab-sub">MIT</span>
-        </div>
-        <p class="ab-p">以下是项目根目录 <code>LICENSE</code> 所载的 MIT License 全文。</p>
-        <pre class="ab-mit" aria-label="MIT License 全文">MIT License
-
-Copyright (c) 2026 MoodLog contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</pre>
-      </section>
-
-      <section class="ab-sec" aria-labelledby="abNoticeTitle">
-        <div class="ab-sec-head">
-          <span class="ab-no">05</span>
-          <h2 class="ab-h2" id="abNoticeTitle">Notice</h2>
-          <span class="ab-sub">THIRD-PARTY</span>
-        </div>
-        <p class="ab-p">以下是项目 <code>NOTICE.md</code> 所载的第三方组件与权利声明全文。</p>
-        <article class="ab-legal">
-          <p class="ab-legal-intro"><strong>NOTICE / 第三方组件与权利声明</strong></p>
-          <p class="ab-legal-intro">本文件说明「情绪记录（MoodLog）」项目中使用的第三方字体、第三方量表文本、外部服务名称及其他权利事项。</p>
-          <p class="ab-legal-intro">除本文件、源文件头部或随附许可证另有说明外，本项目原创源代码和文档按其根目录 <code>LICENSE</code> 文件中的 MIT License 授权。<strong>下列第三方内容不属于 MIT 授权范围，仍适用其各自的权利声明和许可证。</strong></p>
-
-          <h3>1. 字体</h3>
-          <p>项目使用以下字体子集，相关字体文件均按 <strong>SIL Open Font License 1.1（OFL-1.1）</strong> 分发。OFL 全文位于：</p>
-          <ul>
-            <li><code>源代码/fonts/OFL.txt</code></li>
-            <li><code>应用/moodlog-apk/assets/fonts/OFL.txt</code></li>
-          </ul>
-          <ul>
-            <li><strong>MoodLog Serif</strong>（<code>serif400.woff2</code>、<code>serif600.woff2</code>）：基于 Source Serif 4；© 2014-2021 Adobe Systems Incorporated，原声明含 <code>Reserved Font Name 'Source'</code>。为按项目实际用字裁剪的修改子集。因原字体含保留字体名，修改版已按 OFL-1.1 要求更名为 MoodLog Serif，与 Adobe 无关联，也不代表 Adobe 认可。</li>
-            <li><strong>Hanken Grotesk</strong>（<code>sans400.woff2</code>、<code>sans500.woff2</code>、<code>sans600.woff2</code>、<code>sans700.woff2</code>）：Copyright 2021 The Hanken Grotesk Project Authors。按项目实际用字裁剪的 OFL-1.1 字体子集。</li>
-            <li><strong>Noto Serif SC</strong>（<code>cjk600.woff2</code>）：© 2017-2024 Adobe。按项目实际用字裁剪的 OFL-1.1 字体子集。</li>
-          </ul>
-          <p>说明：</p>
-          <ol>
-            <li>上述字体文件继续整体适用 OFL-1.1，不因随附于本项目而改按 MIT License 分发。</li>
-            <li>字体不得单独出售；随软件一并嵌入、分发或再分发时，应保留原版权声明和 OFL-1.1 全文。</li>
-            <li><code>MoodLog Serif</code> 是为满足 OFL-1.1 保留字体名要求而使用的修改版名称，不代表本项目对该字体享有原始著作权。</li>
-          </ol>
-
-          <h3>2. PHQ-9 与 GAD-7 量表</h3>
-          <p>项目在自评量表功能和相应导出材料中包含 PHQ-9、GAD-7 的题目、选项及相关说明。相关权利归原权利人所有：</p>
-          <ul>
-            <li><strong>PHQ-9：</strong>© Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc.</li>
-            <li><strong>GAD-7：</strong>© Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc.</li>
-            <li>权利人公开声明：<strong>No permission required to reproduce, translate, display or distribute.</strong></li>
-            <li>来源：<code>phqscreeners.com</code></li>
-          </ul>
-          <p>说明：</p>
-          <ol>
-            <li>PHQ-9、GAD-7 的题目、选项和原始量表文本属于第三方内容，<strong>不在本项目 MIT 授权范围内</strong>。</li>
-            <li>本项目与 Pfizer 及原作者没有关联，也不代表其认可或背书。</li>
-            <li>项目界面和导出材料中的量表分数仅作自评参考，不等于医学诊断，也不替代专业医疗意见。</li>
-            <li>如二次分发者修改量表文字、翻译、制作衍生版本或用于其他场景，应自行确认并遵守原权利人的授权条件。</li>
-          </ol>
-
-          <h3>3. DeepSeek 接口</h3>
-          <p>项目提供可选的 AI 总结功能，通过用户自行配置的 API 密钥直接请求 DeepSeek 官方接口：</p>
-          <ul>
-            <li>接口地址：<code>https://api.deepseek.com/chat/completions</code></li>
-            <li>模型：<code>deepseek-chat</code></li>
-            <li>项目不捆绑 DeepSeek 的 SDK、服务端代码或共享 API 密钥。</li>
-          </ul>
-          <p>说明：</p>
-          <ol>
-            <li><strong>DeepSeek</strong> 名称及相关商标归其权利人所有；本项目仅在描述接口兼容性时使用该名称，不表示与 DeepSeek 存在合作、授权或背书关系。</li>
-            <li>AI 总结功能的使用还受 DeepSeek 届时有效的服务条款、隐私政策、计费规则和内容政策约束。</li>
-            <li>只有用户在界面中主动发起并确认 AI 总结后，所选时间段的记录才由用户设备直接发送至 DeepSeek；默认统计、备份、导出和本地记录功能不依赖该接口。</li>
-            <li>本项目作者不运营 AI 总结的云端服务，也不通过该功能收集或保存用户的 API 密钥和记录内容。</li>
-          </ol>
-
-          <h3>4. 其他内容</h3>
-          <ul>
-            <li><strong>界面 SVG 图标：</strong>项目界面中的简单 SVG 图标为项目代码的一部分，除另有说明外适用 MIT License。</li>
-            <li><strong>应用图标：</strong><code>应用/moodlog-apk/res/mipmap/ic_launcher.png</code> 由项目作者使用 AI 工具生成并整理，作为本项目原创内容适用 MIT License。</li>
-            <li><strong>第三方库 / SDK：</strong>当前分发包未包含第三方 JavaScript 框架、统计 SDK 或广告 SDK。若后续引入，请在本文件及隐私说明中同步补充。</li>
-          </ul>
-
-          <h3>5. 修改记录</h3>
-          <ul>
-            <li>2026-12-19：将基于 Source Serif 4 的裁剪字体内部名称及界面引用更名为 <code>MoodLog Serif</code>，以符合 SIL OFL 1.1 的保留字体名要求；更新 <code>OFL.txt</code> 中的修改说明；新增本 NOTICE。</li>
-            <li>2026-12-19：新增根目录 MIT LICENSE；明确应用图标为项目作者使用 AI 工具生成并纳入 MIT 授权范围。</li>
-          </ul>
-        </article>
-      </section>
-
-      <div class="ab-foot">
-        <span>情绪记录 · MoodLog</span>
-        <span>v1.13.0 · LikeOri6</span>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -4654,30 +4340,6 @@ $('rvBack').onclick=closeReview;
 $('glEntry').onclick=openGlossary;
 $('glBack').onclick=closeGlossary;
 
-/* ===== 关于我们：设置里的整页 =====
-   不先关设置抽屉：关于页淡出后，下面仍然是刚才的设置页面。 */
-var aboutTimer=null;
-function openAbout(){
-  var p=$('aboutPage');if(!p)return;
-  if(aboutTimer){clearTimeout(aboutTimer);aboutTimer=null;}
-  p.hidden=false;
-  document.body.classList.add('dg-open');
-  var s=$('abScroll');if(s)s.scrollTop=0;
-  requestAnimationFrame(function(){p.classList.add('show');});
-}
-function closeAbout(){
-  var p=$('aboutPage');if(!p||p.hidden)return;
-  p.classList.remove('show');
-  if(aboutTimer)clearTimeout(aboutTimer);
-  aboutTimer=setTimeout(function(){
-    aboutTimer=null;
-    p.hidden=true;
-    document.body.classList.remove('dg-open');
-  },prefersReduced()?0:250);
-}
-$('aboutRow').onclick=openAbout;
-$('aboutBack').onclick=closeAbout;
-
 /* 物理返回键：从最上层往下关。返回 true 表示已处理，App 不退出。
    顺序就是视觉层级的倒序。 */
 window.__handleBack=function(){
@@ -4688,7 +4350,6 @@ window.__handleBack=function(){
   if($('scImpPanel').classList.contains('show')){ closeScImport(); return true; }
   if($('scExpPanel').classList.contains('show')){ closeScExport(); return true; }
   if($('scalePage')&&!$('scalePage').hidden){ scBack(); return true; }
-  if($('aboutPage')&&!$('aboutPage').hidden){ closeAbout(); return true; }
   if(!$('glossaryPage').hidden){ closeGlossary(); return true; }
   if(!$('reviewPage').hidden){ closeReview(); return true; }
   if($('notePage')&&!$('notePage').hidden){ closeNotebook(); return true; }
@@ -4993,7 +4654,6 @@ $('settingsBtn').onclick=openSettings;
     if(!$('recBox').hidden) return true;
     if(!$('apiBox').hidden) return true;
     if(!$('digestPage').hidden) return true;
-    if($('aboutPage')&&!$('aboutPage').hidden) return true;
     if(!$('reviewPage').hidden) return true;
     if($('editPage')&&!$('editPage').hidden) return true;
     if($('notePage')&&!$('notePage').hidden) return true;
@@ -8323,7 +7983,7 @@ var BUILTIN_SCALES=[
       site:'phqscreeners.com'
     },
     safety:{itemIndex:8,
-      text:'第 9 题分数不为 0，说明这段时间出现过轻生或自残的念头'
+      text:'第 9 题不是分数不为 0，说明这段时间出现过轻生或自残的念头'
         +'有这种想法时可以找信任的人说说话，或拨打全国统一心理援助热线 12356；有即时危险请拨 120。'}
   },
   {

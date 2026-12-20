@@ -4,7 +4,7 @@
 >
 > 本文是这份软件的使用说明、数据规范与开发文档。前半部分面向使用者，后半部分面向维护者；所有函数名、存储键、字段名均与 1.13.0 源码一一对应。核心统计口径相对 1.12.31 未变；1.13.0 将完整备份升级为 schema 3（情绪记录 + 自评量表 + 笔记本），版本号 1.13.0 已写入 `ALGO_VERSION`，随导出材料输出。
 >
-> 本项目原创源代码和文档采用 MITNC-1.0（MIT + No Claude）。字体、PHQ-9 / GAD-7 等第三方内容不在 MITNC-1.0（MIT + No Claude） 授权范围内，详见 [NOTICE.md](NOTICE.md)。
+> 本项目原创源代码和文档采用 MITNC-1.0（MIT + No Claude）协议授权。字体、PHQ-9 / GAD-7 等第三方内容不在 MITNC-1.0（MIT + No Claude） 授权范围内，详见 [NOTICE.md](NOTICE.md)。
 
 ---
 
